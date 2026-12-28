@@ -55,6 +55,19 @@ function setBoard(data) {
             }
         });
     });
+
+    reserveDestination();
+}
+
+// Reserve room for all the words up front, so that the button below does not
+// move down as words are added.
+function reserveDestination() {
+    destination.style.minHeight = "";
+    const copies = [...origin.querySelectorAll(".word")].map((word) => word.cloneNode(true));
+    destination.append(...copies);
+    const height = destination.offsetHeight;
+    copies.forEach((copy) => copy.remove());
+    destination.style.minHeight = `${height}px`;
 }
 
 function setTime() {
@@ -138,7 +151,7 @@ function setIframeWidth(){
     let page = window.location.href;
     console.log(page);
     if(window.location !== window.parent.location){
-       let height = document.body.scrollHeight;
+       let height = document.querySelector("main").offsetHeight;
        window.parent.postMessage({height:height, page:page}, "*");
     }
 }
@@ -394,3 +407,10 @@ const putback = (word) => {
 };
 
 setIframeWidth();
+
+// The words are measured again once the font is in, and when the width changes.
+document.fonts.ready.then(function () {
+    reserveDestination();
+    setIframeWidth();
+});
+window.addEventListener("resize", reserveDestination);
