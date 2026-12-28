@@ -325,3 +325,66 @@ lottie-player {
 .answer{
   text-align: center;
 }
+
+/* ------------------------------------------------------------------ */
+/* Embedded in an iframe (courses, mobile app)                         */
+/*                                                                     */
+/* The course sets a fixed iframe height, often with scrolling="no",   */
+/* so whatever does not fit is unreachable. "embedded" is set in       */
+/* index.html. <body> becomes the scroller, which works even with      */
+/* scrolling="no", and the check/continue button stays in view.        */
+/* ------------------------------------------------------------------ */
+
+html.embedded {
+  height: 100%;
+  overflow: hidden;
+}
+
+html.embedded body {
+  display: block;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+html.embedded main {
+  margin: 0 auto;
+  padding: 5px 10px 0;
+}
+
+html.embedded footer {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  padding: 8px 0;
+}
+
+html.embedded .buttons button {
+  margin-top: 0;
+}
+
+html.embedded #popup_container {
+  display: flex;
+}
+
+html.embedded .popup {
+  position: static;
+  transform: none;
+  margin: auto;
+}
+
+/* Little height: spend it on the words. */
+@media (max-height: 420px) {
+  html.embedded .words {
+    padding: 8px 12px;
+    margin-top: 0;
+  }
+
+  html.embedded .target p {
+    margin: 0 0 4px;
+  }
+
+  html.embedded .popup {
+    padding: 10px 20px;
+  }
+}
